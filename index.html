@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: #fffbea;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0.5rem;
+      color: #333;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #555;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .bouquet {
+      width: 750px;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in-out;
+      z-index: 10;
+       mix-blend-mode: multiply; /* <-- elimina el blanco al mezclar */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Emojis cayendo */
+    .falling {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>¡Aquí están tus flores amarillas!</h1>
+  <h2>Mi Almendrita hermosa! 🌻</h2>
+
+  <!-- Ramo central -->
+  <img src="girasoles.webp" alt="Ramo de girasoles" class="bouquet">
+
+  <script>
+    // Generar emojis cayendo
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("falling");
+      flower.textContent = "🌻";
+
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = 3 + Math.random() * 5 + "s"; // velocidad variable
+      flower.style.fontSize = 20 + Math.random() * 20 + "px"; // tamaño variable
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 10000);
+    }
+
+    setInterval(createFlower, 400); // cada 0.4 seg cae un girasol
+  </script>
+</body>
+</html>
